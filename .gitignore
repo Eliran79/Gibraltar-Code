@@ -1,0 +1,29 @@
+# Rust build artifacts
+/target/
+**/*.rs.bk
+Cargo.lock
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Gibraltar-Code runtime data
+.gibraltar-code/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Gibraltar-Task
+.gibraltar-task/
+tasks/
+AGENTIC_AI_TASKGUARD_GUIDE.md
+
+# TaskGuard
+.taskguard/
+
+# Legacy runtime dirs (from fork)
+.codeguard/
+.domguard/

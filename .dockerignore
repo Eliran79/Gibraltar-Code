@@ -1,0 +1,39 @@
+# Build artifacts
+target/
+*.rs.bk
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Git
+.git/
+.gitignore
+
+# Documentation
+docs/
+*.md
+!README.md
+
+# Test data
+tests/
+.gibraltar-code/
+
+# Local config
+.env
+.env.*
+*.local
+
+# CI/CD
+.github/
+
+# Gibraltar-Task
+.gibraltar-task/
+tasks/
+
+# Misc
+Makefile
+*.txt
+*.log

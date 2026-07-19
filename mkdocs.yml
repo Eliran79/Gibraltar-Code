@@ -1,0 +1,82 @@
+site_name: Gibraltar-Code Documentation
+site_description: Inter-session communication for Claude Code CLI
+site_url: https://gibraltar-code.readthedocs.io
+repo_url: https://github.com/Gibraltar-ai/Gibraltar-Code
+repo_name: Gibraltar-ai/Gibraltar-Code
+
+theme:
+  name: material
+  palette:
+    - scheme: default
+      primary: indigo
+      accent: indigo
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+    - scheme: slate
+      primary: indigo
+      accent: indigo
+      toggle:
+        icon: material/brightness-4
+        name: Switch to light mode
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.expand
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+
+nav:
+  - Home: index.md
+  - Getting Started:
+    - Installation: getting-started/installation.md
+    - Quick Start: getting-started/quickstart.md
+    - Configuration: getting-started/configuration.md
+  - Core Concepts:
+    - Sessions: core-concepts/sessions.md
+    - Messaging: core-concepts/messaging.md
+    - Tasks: core-concepts/tasks.md
+    - Shared State: core-concepts/state.md
+    - Locks & Barriers: core-concepts/locks.md
+  - Enterprise:
+    - Overview: enterprise/overview.md
+    - Git Sync: enterprise/sync.md
+    - Licensing: enterprise/licensing.md
+    - Notifications: enterprise/notifications.md
+  - API Reference:
+    - Commands: api-reference/commands.md
+    - Configuration: api-reference/configuration.md
+    - File Formats: api-reference/formats.md
+  - For AI Agents:
+    - Guide: ai-agents/guide.md
+    - Workflows: ai-agents/workflows.md
+    - Integration: ai-agents/integration.md
+  - Contributing:
+    - Development Setup: contributing/development.md
+    - Guidelines: contributing/guidelines.md
+
+plugins:
+  - search
+  - git-revision-date-localized
+
+markdown_extensions:
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.superfences
+  - pymdownx.tabbed:
+      alternate_style: true
+  - admonition
+  - pymdownx.details
+  - attr_list
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+
+extra:
+  social:
+    - icon: fontawesome/brands/github
+      link: https://github.com/Gibraltar-ai/Gibraltar-Code
+  version:
+    provider: mike

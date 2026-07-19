@@ -1,0 +1,35 @@
+version: '3.8'
+
+services:
+  gibraltar-code:
+    build: .
+    ports:
+      - "8080:8080"
+    volumes:
+      # Mount project directory for .gibraltar-code data
+      - ./data:/app/.gibraltar-code
+      # Mount for persistent license (enterprise)
+      - gibraltar-code-license:/home/appuser/.gibraltar-code
+    environment:
+      - CODEGUARD_LOG_LEVEL=info
+      - RUST_LOG=gibraltar-code=info
+    # For development, override command to run API server (future)
+    # command: ["serve", "--host", "0.0.0.0", "--port", "8080"]
+
+  # Development container with shell access
+  gibraltar-code-dev:
+    build: .
+    volumes:
+      - ./data:/app/.gibraltar-code
+      - gibraltar-code-license:/home/appuser/.gibraltar-code
+    environment:
+      - CODEGUARD_LOG_LEVEL=debug
+      - RUST_LOG=gibraltar-code=debug
+    entrypoint: ["/bin/bash"]
+    stdin_open: true
+    tty: true
+    profiles:
+      - dev
+
+volumes:
+  gibraltar-code-license:

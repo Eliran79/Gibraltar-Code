@@ -1,0 +1,94 @@
+[package]
+name = "gibraltar-code"
+version = "0.2.0"
+edition = "2021"
+description = "Inter-session communication for Claude Code CLI"
+authors = ["Gibraltar"]
+license = "MIT"
+repository = "https://github.com/Gibraltar-ai/Gibraltar-Code"
+keywords = ["cli", "claude-code", "inter-process", "communication"]
+categories = ["command-line-utilities", "development-tools"]
+
+[dependencies]
+# Core
+clap = { version = "4", features = ["derive"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+chrono = { version = "0.4", features = ["serde"] }
+uuid = { version = "1", features = ["v4", "serde"] }
+colored = "2"
+thiserror = "1"
+anyhow = "1"
+fs2 = "0.4"
+
+# Git operations (v2 - like Gibraltar-Task)
+git2 = "0.18"
+
+# Notifications (v2 Enterprise)
+notify-rust = "4"
+
+# Enterprise licensing (v2)
+reqwest = { version = "0.11", features = ["json", "blocking"] }
+aes-gcm = "0.10"
+sha2 = "0.10"
+base64 = "0.22"
+dirs = "5.0"
+
+# Background tasks (v2 Enterprise)
+tokio = { version = "1", features = ["full"] }
+
+# HTTP server (Web UI)
+axum = "0.7"
+tower = "0.5"
+tower-http = { version = "0.6", features = ["cors", "fs", "trace"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+
+# Hostname detection
+hostname = "0.4"
+
+[[bin]]
+name = "gibraltar-code"
+path = "src/main.rs"
+
+[lib]
+name = "gibraltar_code"
+path = "src/lib.rs"
+
+[dev-dependencies]
+tempfile = "3"
+
+[features]
+default = []
+enterprise = []
+
+# ============================================================================
+# Lints - Strict mode: fail on warnings and clippy
+# ============================================================================
+[lints.rust]
+dead_code = "warn"
+unused = "warn"
+
+[lints.clippy]
+all = { level = "deny", priority = -1 }
+pedantic = { level = "warn", priority = -1 }
+missing_errors_doc = "allow"
+missing_panics_doc = "allow"
+must_use_candidate = "allow"
+module_name_repetitions = "allow"
+derivable_impls = "allow"
+should_implement_trait = "allow"
+needless_range_loop = "allow"
+cast_possible_truncation = "allow"
+cast_precision_loss = "allow"
+cast_sign_loss = "allow"
+similar_names = "allow"
+too_many_lines = "allow"
+manual_let_else = "allow"
+single_match_else = "allow"
+uninlined_format_args = "allow"
+
+case_sensitive_file_extension_comparisons = "allow"
+empty_line_after_doc_comments = "allow"
+ptr_arg = "allow"
+unnecessary_wraps = "allow"
